@@ -71,12 +71,12 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
       xAxis: {
         type: "category",
         data: comparison.days.map((d) => d.slice(5)),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       series: comparison.rows.map((r) => ({
@@ -97,7 +97,7 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             <GitCompare className="h-5 w-5 text-[#00D4E8]" />
             {tNav("compare")}
           </h1>
@@ -117,13 +117,13 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
       </div>
 
       {/* Region Chips + Picker */}
-      <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-[#233443] bg-[#0C1520] p-3">
+      <div className="flex flex-wrap items-center gap-2 panel p-3">
         {selectedRegions.map((reg) => {
           const meta = COMPARE_REGIONS.find((c) => c.name === reg);
           return (
             <span
               key={reg}
-              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#233443] bg-[#121F2C] px-2.5 py-1 text-xs text-[#E7EEF5]"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-2.5 py-1 text-xs text-[#E7EEF5]"
             >
               <span
                 className="h-2 w-2 rounded-full"
@@ -152,7 +152,7 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
                 type="button"
                 disabled={atLimit}
                 onClick={() => handleAdd(r.name)}
-                className="rounded-[6px] border border-[#233443] bg-[#060B12] px-2.5 py-1 text-xs text-[#8C9EAF] hover:border-[#00D4E8] hover:text-[#E7EEF5] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="rounded-[4px] border border-[#1B2A38] bg-[#05090F] px-2.5 py-1 text-xs text-[#8C9EAF] hover:border-[#00D4E8] hover:text-[#E7EEF5] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 + {r.name}
               </button>
@@ -163,10 +163,10 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
       </div>
 
       {/* Comparison Table */}
-      <div className="overflow-x-auto rounded-[10px] border border-[#233443] bg-[#0C1520]">
+      <div className="overflow-x-auto panel">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[#233443] bg-[#121F2C]/60 text-[#8C9EAF] uppercase">
+            <tr className="border-b border-[#1B2A38] bg-[#101B28]/60 text-[#8C9EAF] uppercase">
               <th className="px-4 py-2.5">Metric</th>
               {comparison.rows.map((r) => (
                 <th key={r.region} className="px-4 py-2.5 font-mono" style={{ color: r.color }}>
@@ -175,7 +175,7 @@ function CompareInner({ events }: { events: AnalyticsEventInput[] }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#233443]/60 font-mono">
+          <tbody className="divide-y divide-[#1B2A38]/60 font-mono">
             <tr>
               <td className="px-4 py-2.5 font-sans text-[#8C9EAF]">Total Events</td>
               {comparison.rows.map((r) => (

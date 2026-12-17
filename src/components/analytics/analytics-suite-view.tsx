@@ -70,12 +70,12 @@ export function AnalyticsSuiteView({
       xAxis: {
         type: "category",
         data: buckets.map((b) => b.bucket),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       series: [
@@ -119,13 +119,13 @@ export function AnalyticsSuiteView({
       grid: { left: 95, right: 16, top: 12, bottom: 24 },
       xAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "category",
         data: byContinent.map((c) => c.continent),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#E7EEF5", fontSize: 11 },
       },
       series: [
@@ -143,7 +143,7 @@ export function AnalyticsSuiteView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {tab === "regions"
               ? tNav("analyticsRegions")
               : tab === "trends"
@@ -158,43 +158,43 @@ export function AnalyticsSuiteView({
         <div className="flex flex-wrap items-center gap-2">
           <nav
             aria-label="Analytics sections"
-            className="inline-flex rounded-[8px] border border-[#233443] bg-[#0C1520] p-0.5 text-xs"
+            className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-0.5 text-xs"
           >
             <Link
               href="/analytics"
-              className={`rounded-[6px] px-3 py-1 ${
-                tab === "global" ? "bg-[#121F2C] text-[#00D4E8]" : "text-[#8C9EAF]"
+              className={`rounded-[4px] px-3 py-1 ${
+                tab === "global" ? "bg-[#101B28] text-[#00D4E8]" : "text-[#8C9EAF]"
               }`}
             >
               Global
             </Link>
             <Link
               href="/analytics/regions"
-              className={`rounded-[6px] px-3 py-1 ${
-                tab === "regions" ? "bg-[#121F2C] text-[#00D4E8]" : "text-[#8C9EAF]"
+              className={`rounded-[4px] px-3 py-1 ${
+                tab === "regions" ? "bg-[#101B28] text-[#00D4E8]" : "text-[#8C9EAF]"
               }`}
             >
               Regions
             </Link>
             <Link
               href="/analytics/trends"
-              className={`rounded-[6px] px-3 py-1 ${
-                tab === "trends" ? "bg-[#121F2C] text-[#00D4E8]" : "text-[#8C9EAF]"
+              className={`rounded-[4px] px-3 py-1 ${
+                tab === "trends" ? "bg-[#101B28] text-[#00D4E8]" : "text-[#8C9EAF]"
               }`}
             >
               Trends
             </Link>
           </nav>
 
-          <div className="inline-flex rounded-[8px] border border-[#233443] bg-[#0C1520] p-0.5 font-mono text-xs">
+          <div className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-0.5 font-mono text-xs">
             {(["day", "week", "month"] as const).map((g) => (
               <button
                 key={g}
                 type="button"
                 onClick={() => setGranularity(g)}
-                className={`rounded-[6px] px-2.5 py-1 capitalize cursor-pointer ${
+                className={`rounded-[4px] px-2.5 py-1 capitalize cursor-pointer ${
                   granularity === g
-                    ? "bg-[#121F2C] text-[#00D4E8]"
+                    ? "bg-[#101B28] text-[#00D4E8]"
                     : "text-[#8C9EAF]"
                 }`}
               >
@@ -206,7 +206,7 @@ export function AnalyticsSuiteView({
       </div>
 
       {/* Explicit Historical Coverage Banner */}
-      <div className="flex items-start gap-2.5 rounded-[8px] border border-[#233443] bg-[#0C1520] px-4 py-2.5 text-xs text-[#8C9EAF]">
+      <div className="flex items-start gap-2.5 rounded-[5px] border border-[#1B2A38] bg-[#0A121B] px-4 py-2.5 text-xs text-[#8C9EAF]">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#00D4E8]" />
         <div>
           <strong className="text-[#E7EEF5]">Historical Coverage:</strong>{" "}
@@ -231,10 +231,10 @@ export function AnalyticsSuiteView({
               key={c}
               type="button"
               onClick={() => setSelectedContinent(c)}
-              className={`rounded-[6px] border px-3 py-1 text-xs cursor-pointer ${
+              className={`rounded-[4px] border px-3 py-1 text-xs cursor-pointer ${
                 selectedContinent === c
                   ? "border-[#00D4E8] bg-[#00D4E8]/15 text-[#00D4E8]"
-                  : "border-[#233443] bg-[#0C1520] text-[#8C9EAF]"
+                  : "border-[#1B2A38] bg-[#0A121B] text-[#8C9EAF]"
               }`}
             >
               {c}
@@ -293,7 +293,7 @@ export function AnalyticsSuiteView({
           {coverage.map((c) => (
             <div
               key={c.source}
-              className="rounded-[8px] border border-[#233443] bg-[#121F2C]/40 p-3 text-xs"
+              className="rounded-[5px] border border-[#1B2A38] bg-[#101B28]/40 p-3 text-xs"
             >
               <div className="flex items-center justify-between">
                 <Badge tone="primary">{c.source.toUpperCase()}</Badge>

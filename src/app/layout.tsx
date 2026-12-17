@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const display = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display-face",
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const body = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -28,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${ibmPlexMono.variable}`}
+      className={`dark ${display.variable} ${body.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#060B12] text-[#E7EEF5] antialiased">
+      <body className="min-h-screen bg-[#05090F] text-[#E7EEF5] antialiased">
         {children}
       </body>
     </html>

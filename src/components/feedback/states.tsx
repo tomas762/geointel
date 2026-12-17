@@ -18,7 +18,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-[8px] bg-[#121F2C]",
+        "skeleton",
         className
       )}
     />
@@ -36,12 +36,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[10px] border border-[#233443] bg-[#0C1520] p-8 text-center",
+        "flex flex-col items-center justify-center panel p-8 text-center",
         className
       )}
     >
-      <SearchX className="h-8 w-8 text-[#00D4E8]" />
-      <h3 className="mt-3 text-base font-semibold text-[#E7EEF5]">
+      <SearchX className="h-7 w-7 text-[#6F8296]" strokeWidth={1.5} />
+      <h3 className="display mt-3 text-lg font-semibold text-[#E7EEF5]">
         {t("emptyTitle")}
       </h3>
       <p className="mt-1 max-w-sm text-xs text-[#8C9EAF]">{t("emptyDesc")}</p>
@@ -68,12 +68,12 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-[10px] border border-[#FF5252]/40 bg-[#0C1520] p-8 text-center",
+        "flex flex-col items-center justify-center rounded-[6px] border border-[#FF5252]/40 bg-[#0A121B] p-8 text-center",
         className
       )}
     >
       <CloudOff className="h-8 w-8 text-[#FF5252]" />
-      <h3 className="mt-3 text-base font-semibold text-[#E7EEF5]">
+      <h3 className="display mt-3 text-lg font-semibold text-[#E7EEF5]">
         {t("errorTitle")}
       </h3>
       <p className="mt-1 max-w-sm text-xs text-[#8C9EAF]">
@@ -89,7 +89,7 @@ export function ErrorState({
         ) : null}
         <Link
           href="/status"
-          className="inline-flex h-8 items-center rounded-[6px] border border-[#233443] bg-[#121F2C] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
+          className="inline-flex h-8 items-center rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
         >
           {t("viewStatus")}
         </Link>
@@ -112,7 +112,7 @@ export function StaleBanner({
     <div
       role="status"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#FF8A24]/40 bg-[#FF8A24]/10 px-4 py-2.5 text-xs",
+        "flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#FF8A24]/40 bg-[#FF8A24]/10 px-4 py-2.5 text-xs",
         className
       )}
     >
@@ -149,7 +149,7 @@ export function OfflineBanner({
     <div
       role="status"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#233443] bg-[#121F2C] px-4 py-2.5 text-xs",
+        "flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#1B2A38] bg-[#101B28] px-4 py-2.5 text-xs",
         className
       )}
     >
@@ -176,18 +176,18 @@ export function NoWebGLFallback({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[10px] border border-[#233443] bg-[#0C1520] p-8 text-center",
+        "flex flex-col items-center justify-center panel p-8 text-center",
         className
       )}
     >
       <Globe2 className="h-9 w-9 text-[#00D4E8]" />
-      <h3 className="mt-3 text-base font-semibold text-[#E7EEF5]">
+      <h3 className="display mt-3 text-lg font-semibold text-[#E7EEF5]">
         {t("noWebglTitle")}
       </h3>
       <p className="mt-1 max-w-sm text-xs text-[#8C9EAF]">{t("noWebglDesc")}</p>
       <Link
         href="/map"
-        className="mt-4 inline-flex h-9 items-center rounded-[8px] bg-[#00D4E8] px-4 text-xs font-medium text-[#060B12] hover:bg-[#22D3EE]"
+        className="mt-4 inline-flex h-9 items-center rounded-[5px] bg-[#00D4E8] px-4 text-xs font-medium text-[#05090F] hover:bg-[#22D3EE]"
       >
         {t("use2dMap")}
       </Link>

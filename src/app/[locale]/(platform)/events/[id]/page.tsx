@@ -41,7 +41,7 @@ export default async function EventDetailPage({
               ID: {event.externalId}
             </span>
           </div>
-          <h1 className="mt-2 text-2xl font-semibold text-[#E7EEF5]">
+          <h1 className="mt-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {event.title}
           </h1>
           <p className="mt-1 font-mono text-xs text-[#8C9EAF]">
@@ -61,7 +61,7 @@ export default async function EventDetailPage({
               href={event.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] bg-[#00D4E8] px-3 text-xs font-medium text-[#060B12] hover:bg-[#22D3EE]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-[#00D4E8] px-3 text-xs font-medium text-[#05090F] hover:bg-[#22D3EE]"
             >
               Upstream Source
               <ExternalLink className="h-3.5 w-3.5" />
@@ -72,20 +72,20 @@ export default async function EventDetailPage({
 
       {/* Real Properties */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+        <div className="panel p-4">
           <div className="text-xs text-[#8C9EAF]">Coordinates</div>
           <div className="mt-1 font-mono text-sm text-[#E7EEF5]">
             {event.lat.toFixed(4)}, {event.lon.toFixed(4)}
           </div>
         </div>
-        <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+        <div className="panel p-4">
           <div className="text-xs text-[#8C9EAF]">Source</div>
           <div className="mt-1 font-mono text-sm uppercase text-[#E7EEF5]">
             {event.source}
           </div>
         </div>
         {eq?.mag !== null && eq?.mag !== undefined ? (
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+          <div className="panel p-4">
             <div className="text-xs text-[#8C9EAF]">Magnitude</div>
             <div className="mt-1 font-mono text-sm text-[#FF5252]">
               M {eq.mag.toFixed(1)} {eq.magType ?? ""}
@@ -93,7 +93,7 @@ export default async function EventDetailPage({
           </div>
         ) : null}
         {eq?.depthKm !== null && eq?.depthKm !== undefined ? (
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+          <div className="panel p-4">
             <div className="text-xs text-[#8C9EAF]">Depth</div>
             <div className="mt-1 font-mono text-sm text-[#E7EEF5]">
               {eq.depthKm.toFixed(1)} km
@@ -101,7 +101,7 @@ export default async function EventDetailPage({
           </div>
         ) : null}
         {eq?.mmi !== null && eq?.mmi !== undefined ? (
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+          <div className="panel p-4">
             <div className="text-xs text-[#8C9EAF]">USGS MMI</div>
             <div className="mt-1 font-mono text-sm text-[#E7EEF5]">
               {eq.mmi.toFixed(1)}
@@ -109,7 +109,7 @@ export default async function EventDetailPage({
           </div>
         ) : null}
         {eq?.tsunami !== null && eq?.tsunami !== undefined ? (
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
+          <div className="panel p-4">
             <div className="text-xs text-[#8C9EAF]">USGS Tsunami Flag</div>
             <div className="mt-1 font-mono text-sm text-[#E7EEF5]">
               {eq.tsunami ? "1 (Flagged)" : "0"}
@@ -120,15 +120,15 @@ export default async function EventDetailPage({
 
       {/* Observations & Nearby */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
-          <h2 className="text-sm font-semibold text-[#E7EEF5]">
+        <section className="panel p-4">
+          <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">
             Observations ({event.observations.length})
           </h2>
           <ul className="mt-3 space-y-2 text-xs">
             {event.observations.map((obs) => (
               <li
                 key={obs.id}
-                className="flex items-center justify-between rounded-[6px] border border-[#233443] bg-[#121F2C]/50 px-3 py-2 font-mono"
+                className="flex items-center justify-between rounded-[4px] border border-[#1B2A38] bg-[#101B28]/50 px-3 py-2 font-mono"
               >
                 <span className="text-[#E7EEF5]">
                   {obs.observedAt.toISOString()}
@@ -141,8 +141,8 @@ export default async function EventDetailPage({
           </ul>
         </section>
 
-        <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
-          <h2 className="text-sm font-semibold text-[#E7EEF5]">
+        <section className="panel p-4">
+          <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">
             Nearby Events ({event.nearby.length})
           </h2>
           {event.nearby.length === 0 ? (
@@ -155,7 +155,7 @@ export default async function EventDetailPage({
                 <li key={n.id}>
                   <Link
                     href={`/events/${n.id}`}
-                    className="flex items-center justify-between rounded-[6px] border border-[#233443] bg-[#121F2C]/50 px-3 py-2 hover:border-[#00D4E8]/60"
+                    className="flex items-center justify-between rounded-[4px] border border-[#1B2A38] bg-[#101B28]/50 px-3 py-2 hover:border-[#00D4E8]/60"
                   >
                     <span className="text-[#E7EEF5]">{n.title}</span>
                     <span className="font-mono text-[#8C9EAF]">

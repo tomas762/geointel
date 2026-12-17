@@ -41,7 +41,7 @@ export default function SavedPage() {
     <div className="space-y-5 max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             <Bookmark className="h-5 w-5 text-[#00D4E8]" />
             {tNav("saved")}
           </h1>
@@ -64,7 +64,7 @@ export default function SavedPage() {
           {store.events.map((ev) => (
             <li
               key={ev.id}
-              className="flex items-center justify-between gap-3 rounded-[10px] border border-[#233443] bg-[#0C1520] px-4 py-3 text-xs"
+              className="flex items-center justify-between gap-3 panel px-4 py-3 text-xs"
             >
               <div className="flex items-center gap-3">
                 <Badge tone="primary">{ev.eventType}</Badge>

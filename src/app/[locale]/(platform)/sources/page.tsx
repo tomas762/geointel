@@ -53,7 +53,7 @@ export default function SourcesPage() {
   return (
     <div className="space-y-5 max-w-5xl">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+        <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           <Database className="h-5 w-5 text-[#00D4E8]" />
           {tNav("sources")}
         </h1>
@@ -66,10 +66,10 @@ export default function SourcesPage() {
         {SOURCES.map((s) => (
           <div
             key={s.name}
-            className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-2.5"
+            className="panel p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#E7EEF5]">{s.name}</h2>
+              <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">{s.name}</h2>
               <Badge tone={s.configured ? "success" : "stale"}>
                 {s.configured ? "Configured" : "Unconfigured"}
               </Badge>

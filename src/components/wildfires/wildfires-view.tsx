@@ -66,12 +66,12 @@ export function WildfiresView({
       xAxis: {
         type: "category",
         data: analytics.trendByDay.map((d) => d.day.slice(5)),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       series: [
@@ -122,7 +122,7 @@ export function WildfiresView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {tNav("wildfires")}
           </h1>
           <p className="text-xs text-[#8C9EAF]">
@@ -130,13 +130,13 @@ export function WildfiresView({
           </p>
         </div>
 
-        <div className="inline-flex rounded-[8px] border border-[#233443] bg-[#0C1520] p-0.5 text-xs">
+        <div className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setViewMode("global")}
-            className={`rounded-[6px] px-3 py-1 cursor-pointer ${
+            className={`rounded-[4px] px-3 py-1 cursor-pointer ${
               viewMode === "global"
-                ? "bg-[#121F2C] text-[#00D4E8]"
+                ? "bg-[#101B28] text-[#00D4E8]"
                 : "text-[#8C9EAF]"
             }`}
           >
@@ -145,9 +145,9 @@ export function WildfiresView({
           <button
             type="button"
             onClick={() => setViewMode("regional")}
-            className={`rounded-[6px] px-3 py-1 cursor-pointer ${
+            className={`rounded-[4px] px-3 py-1 cursor-pointer ${
               viewMode === "regional"
-                ? "bg-[#121F2C] text-[#00D4E8]"
+                ? "bg-[#101B28] text-[#00D4E8]"
                 : "text-[#8C9EAF]"
             }`}
           >
@@ -158,7 +158,7 @@ export function WildfiresView({
 
       {/* Scientific Integrity & FIRMS Status Banners */}
       <div className="space-y-2">
-        <div className="flex items-center gap-2.5 rounded-[8px] border border-[#233443] bg-[#0C1520] px-4 py-2.5 text-xs text-[#8C9EAF]">
+        <div className="flex items-center gap-2.5 rounded-[5px] border border-[#1B2A38] bg-[#0A121B] px-4 py-2.5 text-xs text-[#8C9EAF]">
           <Info className="h-4 w-4 shrink-0 text-[#00D4E8]" />
           <span>
             Thermal detections (FIRMS) ≠ unique wildfires. Burned area (ha) and severity labels are omitted because neither EONET nor FIRMS NRT provides verified perimeter area.
@@ -168,7 +168,7 @@ export function WildfiresView({
         {!firmsConfigured ? (
           <div
             role="status"
-            className="flex items-center gap-2.5 rounded-[8px] border border-[#FF8A24]/40 bg-[#FF8A24]/10 px-4 py-2.5 text-xs text-[#E7EEF5]"
+            className="flex items-center gap-2.5 rounded-[5px] border border-[#FF8A24]/40 bg-[#FF8A24]/10 px-4 py-2.5 text-xs text-[#E7EEF5]"
           >
             <AlertTriangle className="h-4 w-4 shrink-0 text-[#FF8A24]" />
             <span>
@@ -226,7 +226,7 @@ export function WildfiresView({
                     )} 180 90`
                   : "0 0 720 300"
               }
-              className="h-64 w-full rounded-[8px] border border-[#233443] bg-[#060B12]"
+              className="h-64 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F]"
             >
               {filteredEvents.map((ev) => {
                 const { x, y } = projectLonLat(ev.lon, ev.lat);
@@ -265,16 +265,16 @@ export function WildfiresView({
           </ChartContainer>
         </div>
 
-        <aside className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-3 xl:col-span-4">
+        <aside className="panel p-4 space-y-3 xl:col-span-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#E7EEF5]">
+            <span className="eyebrow text-[#E7EEF5]">
               Event Detail
             </span>
             <Badge tone="wildfire">EONET</Badge>
           </div>
           {selected ? (
             <div className="space-y-3 text-xs">
-              <div className="text-sm font-semibold text-[#E7EEF5]">
+              <div className="display text-[15px] font-semibold text-[#E7EEF5]">
                 {selected.title}
               </div>
               <dl className="space-y-1.5 font-mono">
@@ -298,7 +298,7 @@ export function WildfiresView({
                   href={selected.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#00D4E8] text-xs font-medium text-[#060B12]"
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[4px] bg-[#00D4E8] text-xs font-medium text-[#05090F]"
                 >
                   Open Source
                   <ExternalLink className="h-3.5 w-3.5" />

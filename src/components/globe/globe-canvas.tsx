@@ -151,8 +151,8 @@ export default function GlobeCanvas({
     }
 
     return places
-      .filter((p) => p.s <= 4)
-      .slice(0, 200)
+      .filter((p) => p.s <= 3)
+      .slice(0, 90)
       .map((p) => ({
         lat: p.la,
         lng: p.lo,
@@ -172,7 +172,7 @@ export default function GlobeCanvas({
     () =>
       points
         .filter((p) => (p.mag ?? 0) >= 4.0 || p.eventType === "storm" || p.eventType === "volcano")
-        .slice(0, 25),
+        .slice(0, 14),
     [points]
   );
 
@@ -223,12 +223,12 @@ export default function GlobeCanvas({
       ref={globeRef}
       width={width}
       height={height}
-      backgroundColor="#060B12"
+      backgroundColor="#05090F"
       globeImageUrl="/textures/earth-blue-marble.jpg"
       globeTileEngineUrl={tileUrl}
       showAtmosphere={true}
       atmosphereColor="#00D4E8"
-      atmosphereAltitude={0.14}
+      atmosphereAltitude={0.1}
       polygonsData={countries}
       polygonCapColor={(d: object) => {
         const name = (d as CountryFeature).properties?.NAME;
@@ -249,9 +249,9 @@ export default function GlobeCanvas({
       labelLat={(d: object) => (d as GlobeLabel).lat}
       labelLng={(d: object) => (d as GlobeLabel).lng}
       labelText={(d: object) => (d as GlobeLabel).text}
-      labelSize={0.45}
-      labelDotRadius={0.25}
-      labelColor={() => "rgba(0, 212, 232, 0.9)"}
+      labelSize={0.3}
+      labelDotRadius={0.12}
+      labelColor={() => "rgba(231, 238, 245, 0.62)"}
       labelAltitude={0.015}
       labelResolution={2}
       onLabelClick={(d: object) => {
@@ -266,22 +266,27 @@ export default function GlobeCanvas({
       }
       pointRadius={(d) => {
         const mag = (d as GeoEventSummary).mag;
-        return typeof mag === "number" ? Math.max(0.35, mag * 0.14) : 0.45;
+        return typeof mag === "number" ? Math.max(0.18, mag * 0.065) : 0.22;
       }}
-      pointAltitude={0.025}
+      pointAltitude={0.004}
+      pointResolution={20}
       ringsData={pulseRings}
       ringLat={(d: object) => (d as GeoEventSummary).lat}
       ringLng={(d: object) => (d as GeoEventSummary).lon}
       ringColor={(d: object) =>
         EVENT_COLORS[(d as GeoEventSummary).eventType] ?? "#00D4E8"
       }
-      ringMaxRadius={3.5}
-      ringPropagationSpeed={1.5}
-      ringRepeatPeriod={1800}
+      ringMaxRadius={2.4}
+      ringPropagationSpeed={1.1}
+      ringRepeatPeriod={2800}
       pointLabel={(d) => {
         const ev = d as GeoEventSummary;
-        return `<div style="background:#0C1520;border:1px solid #233443;padding:6px 8px;border-radius:6px;color:#E7EEF5;font-size:12px;">
-          <strong>${ev.title}</strong><br/>
+        const safe = ev.title.replace(
+          /[&<>"']/g,
+          (c) => `&#${c.codePointAt(0)};`
+        );
+        return `<div style="background:#0A121B;border:1px solid #2A4054;padding:7px 9px;border-radius:4px;color:#E7EEF5;font-size:12px;">
+          <strong>${safe}</strong><br/>
           <span style="color:#8C9EAF">${ev.lat.toFixed(2)}, ${ev.lon.toFixed(2)}</span>
         </div>`;
       }}

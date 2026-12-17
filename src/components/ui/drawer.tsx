@@ -19,11 +19,11 @@ export const DrawerContent = React.forwardRef<
   DrawerContentProps
 >(({ className, side = "right", children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#060B12]/80" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#05090F]/80" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed z-50 flex flex-col border-[#233443] bg-[#0C1520] p-4 text-[#E7EEF5] shadow-2xl focus:outline-none",
+        "fixed z-50 flex flex-col border-[#1B2A38] bg-[#0A121B] p-4 text-[#E7EEF5] shadow-2xl focus:outline-none",
         side === "right" &&
           "inset-y-0 right-0 w-full max-w-[360px] border-l",
         side === "left" &&
@@ -37,7 +37,7 @@ export const DrawerContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close"
-        className="absolute right-3 top-3 rounded-[6px] p-1.5 text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5] cursor-pointer"
+        className="absolute right-3 top-3 rounded-[4px] p-1.5 text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5] cursor-pointer"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>

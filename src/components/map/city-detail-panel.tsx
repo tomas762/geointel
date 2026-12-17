@@ -112,7 +112,7 @@ export function CityDetailPanel({
   return (
     <aside
       aria-label="City details"
-      className="w-full lg:w-[350px] shrink-0 rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-4"
+      className="w-full lg:w-[350px] shrink-0 panel p-4 space-y-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export function CityDetailPanel({
           type="button"
           onClick={onClose}
           aria-label="Close city panel"
-          className="rounded-[6px] p-1 text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5] cursor-pointer"
+          className="rounded-[4px] p-1 text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5] cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -148,7 +148,7 @@ export function CityDetailPanel({
       </div>
 
       {/* Coordinates & Population (Natural Earth) */}
-      <dl className="grid grid-cols-2 gap-3 rounded-[8px] border border-[#233443] bg-[#121F2C]/50 p-3 text-xs">
+      <dl className="grid grid-cols-2 gap-3 rounded-[5px] border border-[#1B2A38] bg-[#101B28]/50 p-3 text-xs">
         <div>
           <dt className="text-[#8C9EAF]">Coordinates</dt>
           <dd className="mt-0.5 font-mono text-[#E7EEF5]">
@@ -167,7 +167,7 @@ export function CityDetailPanel({
       </dl>
 
       {/* IPMA-grade Live Weather (Open-Meteo) */}
-      <div className="rounded-[8px] border border-[#233443] bg-[#121F2C]/40 p-3 space-y-3">
+      <div className="rounded-[5px] border border-[#1B2A38] bg-[#101B28]/40 p-3 space-y-3">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-[#E7EEF5]">Meteorologia / Weather</span>
           <span className="font-mono text-[10px] text-[#8C9EAF]">
@@ -183,7 +183,7 @@ export function CityDetailPanel({
           </p>
         ) : (
           <>
-            <div className="flex items-baseline justify-between border-b border-[#233443]/70 pb-2.5">
+            <div className="flex items-baseline justify-between border-b border-[#1B2A38]/70 pb-2.5">
               <div>
                 <div className="flex items-center gap-1.5 font-mono text-2xl font-semibold text-[#22D3EE]">
                   <Thermometer className="h-5 w-5" />
@@ -235,11 +235,11 @@ export function CityDetailPanel({
             </div>
 
             {nextDays.length > 0 ? (
-              <div className="grid grid-cols-3 gap-1.5 border-t border-[#233443]/70 pt-2.5 text-center">
+              <div className="grid grid-cols-3 gap-1.5 border-t border-[#1B2A38]/70 pt-2.5 text-center">
                 {nextDays.map((d) => (
                   <div
                     key={d.date}
-                    className="rounded-[6px] bg-[#060B12]/70 px-1.5 py-1.5 font-mono text-[10px]"
+                    className="rounded-[4px] bg-[#05090F]/70 px-1.5 py-1.5 font-mono text-[10px]"
                   >
                     <div className="text-[#8C9EAF]">{d.date.slice(5)}</div>
                     <div className="mt-0.5 text-[#E7EEF5]">
@@ -257,7 +257,7 @@ export function CityDetailPanel({
 
       {/* Nearby Events within 500 km */}
       <div className="space-y-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#E7EEF5]">
+        <div className="flex items-center gap-1.5 eyebrow text-[#E7EEF5]">
           <Activity className="h-3.5 w-3.5 text-[#FF5252]" />
           Nearby Events (≤ 500 km)
         </div>
@@ -272,7 +272,7 @@ export function CityDetailPanel({
                 <button
                   type="button"
                   onClick={() => onSelectEvent?.(ev)}
-                  className="flex w-full items-center justify-between gap-2 rounded-[6px] border border-[#233443] bg-[#121F2C]/50 px-2.5 py-1.5 text-left text-xs hover:border-[#00D4E8]/60 cursor-pointer"
+                  className="flex w-full items-center justify-between gap-2 rounded-[4px] border border-[#1B2A38] bg-[#101B28]/50 px-2.5 py-1.5 text-left text-xs hover:border-[#00D4E8]/60 cursor-pointer"
                 >
                   <span className="truncate text-[#E7EEF5]">{ev.title}</span>
                   <span className="shrink-0 font-mono text-[11px] text-[#8C9EAF]">
@@ -288,13 +288,13 @@ export function CityDetailPanel({
       <div className="grid grid-cols-2 gap-2">
         <Link
           href={`/map?lat=${city.lat.toFixed(4)}&lon=${city.lon.toFixed(4)}&zoom=11`}
-          className="inline-flex h-9 items-center justify-center rounded-[8px] border border-[#233443] bg-[#121F2C] px-3 text-xs font-medium text-[#E7EEF5] hover:border-[#00D4E8]/60"
+          className="inline-flex h-9 items-center justify-center rounded-[5px] border border-[#1B2A38] bg-[#101B28] px-3 text-xs font-medium text-[#E7EEF5] hover:border-[#00D4E8]/60"
         >
           Street Map (2D)
         </Link>
         <Link
           href={`/weather?lat=${city.lat}&lon=${city.lon}&name=${encodeURIComponent(city.name)}`}
-          className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#00D4E8] px-3 text-xs font-medium text-[#060B12] hover:bg-[#22D3EE]"
+          className="inline-flex h-9 items-center justify-center rounded-[5px] bg-[#00D4E8] px-3 text-xs font-medium text-[#05090F] hover:bg-[#22D3EE]"
         >
           Weather Forecast
         </Link>

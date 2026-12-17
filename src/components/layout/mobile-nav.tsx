@@ -31,7 +31,7 @@ export function MobileNav() {
     <>
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-around border-t border-[#233443] bg-[#0C1520] px-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-around border-t border-[#1B2A38] bg-[#0A121B] px-2 lg:hidden"
       >
         {bottomItems.map((item) => {
           const Icon = item.icon;
@@ -41,7 +41,7 @@ export function MobileNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-[8px] px-2 text-[11px]",
+                "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-[5px] px-2 text-[11px]",
                 active ? "text-[#00D4E8]" : "text-[#8C9EAF]"
               )}
             >
@@ -53,7 +53,7 @@ export function MobileNav() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-[8px] px-2 text-[11px] text-[#8C9EAF] cursor-pointer"
+          className="flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-[5px] px-2 text-[11px] text-[#8C9EAF] cursor-pointer"
         >
           <MoreHorizontal className="h-4 w-4" />
           <span>{tNav("more")}</span>
@@ -62,7 +62,7 @@ export function MobileNav() {
 
       <Drawer open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <DrawerContent side="left" className="p-0">
-          <DrawerTitle className="flex h-16 items-center gap-2.5 border-b border-[#233443] px-4 text-sm font-semibold tracking-wider uppercase text-[#E7EEF5]">
+          <DrawerTitle className="flex h-16 items-center gap-2.5 border-b border-[#1B2A38] px-4 text-sm font-semibold tracking-wider uppercase text-[#E7EEF5]">
             <Globe2 className="h-5 w-5 text-[#00D4E8]" />
             {tBrand("name")}
           </DrawerTitle>
@@ -76,10 +76,10 @@ export function MobileNav() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex min-h-[44px] items-center gap-3 rounded-[8px] px-3 text-sm",
+                    "flex min-h-[44px] items-center gap-3 rounded-[5px] px-3 text-sm",
                     active
                       ? "bg-[#00D4E8]/12 text-[#00D4E8]"
-                      : "text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5]"
+                      : "text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5]"
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />

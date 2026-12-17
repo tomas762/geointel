@@ -16,7 +16,7 @@ export const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-[#060B12]/80 transition-opacity duration-150",
+      "fixed inset-0 z-50 bg-[#05090F]/80 transition-opacity duration-150",
       className
     )}
     {...props}
@@ -33,7 +33,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-[10px] border border-[#233443] bg-[#0C1520] p-5 text-[#E7EEF5] shadow-2xl focus:outline-none",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 panel p-5 text-[#E7EEF5] shadow-2xl focus:outline-none",
         className
       )}
       {...props}
@@ -41,7 +41,7 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close"
-        className="absolute right-3.5 top-3.5 rounded-[6px] p-1 text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5] cursor-pointer"
+        className="absolute right-3.5 top-3.5 rounded-[4px] p-1 text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5] cursor-pointer"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>

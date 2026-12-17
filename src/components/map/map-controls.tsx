@@ -36,7 +36,7 @@ export function MapControls({
   return (
     <div
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-[10px] border border-[#233443] bg-[#0C1520] p-1",
+        "inline-flex flex-wrap items-center gap-1 panel p-1",
         className
       )}
     >

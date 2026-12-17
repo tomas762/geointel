@@ -26,19 +26,19 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        "w-full overflow-x-auto rounded-[10px] border border-[#233443] bg-[#0C1520]",
+        "panel w-full overflow-x-auto",
         className
       )}
     >
       <table className="w-full border-collapse text-left text-sm">
         <thead>
-          <tr className="border-b border-[#233443] bg-[#121F2C]/60">
+          <tr className="border-b border-[#1B2A38] bg-[#05090F]/40">
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
                 className={cn(
-                  "px-3.5 py-2.5 text-xs font-medium uppercase tracking-wider text-[#8C9EAF]",
+                  "px-3.5 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6F8296]",
                   col.className
                 )}
               >
@@ -47,7 +47,7 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#233443]/70">
+        <tbody className="divide-y divide-[#1B2A38]/60">
           {data.map((row, index) => (
             <tr
               key={getRowKey(row, index)}
@@ -64,7 +64,7 @@ export function DataTable<T>({
                   : undefined
               }
               className={cn(
-                "transition-colors duration-150 hover:bg-[#121F2C]",
+                "transition-colors duration-150 hover:bg-[#00D4E8]/[0.045]",
                 onRowClick && "cursor-pointer"
               )}
             >

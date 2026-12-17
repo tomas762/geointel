@@ -22,7 +22,7 @@ export default function ExportsPage() {
   return (
     <div className="space-y-5 max-w-3xl">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+        <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           <Download className="h-5 w-5 text-[#00D4E8]" />
           {tNav("exports")}
         </h1>
@@ -31,7 +31,7 @@ export default function ExportsPage() {
         </p>
       </div>
 
-      <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <label className="text-xs text-[#8C9EAF]" htmlFor="exp-format">
@@ -43,7 +43,7 @@ export default function ExportsPage() {
               onChange={(e) =>
                 setFormat(e.target.value as "csv" | "json" | "geojson")
               }
-              className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+              className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
             >
               <option value="geojson">GeoJSON (FeatureCollection)</option>
               <option value="csv">CSV (Spreadsheet-safe)</option>
@@ -59,7 +59,7 @@ export default function ExportsPage() {
               id="exp-type"
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+              className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
             >
               <option value="all">All types</option>
               <option value="earthquake">Earthquake</option>
@@ -77,7 +77,7 @@ export default function ExportsPage() {
               id="exp-source"
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+              className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
             >
               <option value="all">All sources</option>
               <option value="usgs">USGS</option>
@@ -99,12 +99,12 @@ export default function ExportsPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#233443] pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1B2A38] pt-4">
           <Badge tone="neutral">Live filtered stream</Badge>
           <a
             href={downloadHref}
             download
-            className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#00D4E8] px-4 text-xs font-medium text-[#060B12] hover:bg-[#22D3EE]"
+            className="inline-flex h-9 items-center gap-2 rounded-[5px] bg-[#00D4E8] px-4 text-xs font-medium text-[#05090F] hover:bg-[#22D3EE]"
           >
             <Download className="h-3.5 w-3.5" />
             Download {format.toUpperCase()}

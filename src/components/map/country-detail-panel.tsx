@@ -68,7 +68,7 @@ export function CountryDetailPanel({
   return (
     <aside
       aria-label="Country details"
-      className="w-full lg:w-[350px] shrink-0 rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-4"
+      className="w-full lg:w-[350px] shrink-0 panel p-4 space-y-4"
     >
       <div className="flex items-start justify-between gap-2">
         <Badge tone="primary">
@@ -79,7 +79,7 @@ export function CountryDetailPanel({
           type="button"
           onClick={onClose}
           aria-label="Close country panel"
-          className="rounded-[6px] p-1 text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5] cursor-pointer"
+          className="rounded-[4px] p-1 text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5] cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -116,7 +116,7 @@ export function CountryDetailPanel({
                 <button
                   type="button"
                   onClick={() => onSelectCity(c)}
-                  className="flex w-full items-center justify-between rounded-[6px] border border-[#233443] bg-[#121F2C]/70 px-3 py-2 text-left text-xs hover:border-[#00D4E8] cursor-pointer"
+                  className="flex w-full items-center justify-between rounded-[4px] border border-[#1B2A38] bg-[#101B28]/70 px-3 py-2 text-left text-xs hover:border-[#00D4E8] cursor-pointer"
                 >
                   <span className="flex items-center gap-2 text-[#E7EEF5]">
                     <MapPin className="h-3.5 w-3.5 text-[#00D4E8]" />
@@ -147,7 +147,7 @@ export function CountryDetailPanel({
                 <button
                   type="button"
                   onClick={() => onSelectCity(c)}
-                  className="flex w-full items-center justify-between rounded-[6px] border border-[#233443] bg-[#121F2C]/50 px-3 py-2 text-left text-xs hover:border-[#00D4E8] cursor-pointer"
+                  className="flex w-full items-center justify-between rounded-[4px] border border-[#1B2A38] bg-[#101B28]/50 px-3 py-2 text-left text-xs hover:border-[#00D4E8] cursor-pointer"
                 >
                   <span className="flex items-center gap-2 font-medium text-[#E7EEF5]">
                     <MapPin className="h-3.5 w-3.5 text-[#22D3EE]" />

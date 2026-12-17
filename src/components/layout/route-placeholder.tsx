@@ -12,8 +12,8 @@ export function RoutePlaceholder({
   const tRoutes = useTranslations("routes");
 
   return (
-    <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-6">
-      <h1 className="text-xl font-semibold text-[#E7EEF5]">
+    <section className="panel p-6">
+      <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
         {tNav(titleKey)}
         {extra ? ` — ${extra}` : ""}
       </h1>

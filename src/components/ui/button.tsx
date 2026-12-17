@@ -9,20 +9,20 @@ export interface ButtonProps
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#00D4E8] text-[#060B12] hover:bg-[#22D3EE] font-medium border border-transparent",
+    "bg-[#00D4E8] text-[#05090F] font-semibold border border-[#00D4E8] hover:bg-[#3BE3F3] hover:shadow-[0_0_24px_-4px_rgba(0,212,232,0.7)]",
   secondary:
-    "bg-[#121F2C] text-[#E7EEF5] border border-[#233443] hover:border-[#00D4E8]/60 hover:bg-[#162636]",
+    "bg-[#101B28] text-[#E7EEF5] border border-[#1B2A38] hover:border-[#00D4E8]/60 hover:bg-[#15243A]",
   ghost:
-    "bg-transparent text-[#8C9EAF] hover:text-[#E7EEF5] hover:bg-[#121F2C] border border-transparent",
+    "bg-transparent text-[#8C9EAF] hover:text-[#E7EEF5] hover:bg-[#101B28] border border-transparent",
   danger:
-    "bg-[#FF5252]/15 text-[#FF5252] border border-[#FF5252]/40 hover:bg-[#FF5252]/25",
+    "bg-[#FF5252]/12 text-[#FF5252] border border-[#FF5252]/40 hover:bg-[#FF5252]/22",
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
-  sm: "h-8 px-3 text-xs rounded-[6px]",
-  md: "h-9 px-4 text-sm rounded-[8px]",
-  lg: "h-11 px-5 text-sm rounded-[8px]",
-  icon: "h-10 w-10 min-h-[44px] min-w-[44px] md:min-h-[36px] md:min-w-[36px] md:h-9 md:w-9 rounded-[8px] justify-center",
+  sm: "h-8 px-3 text-xs rounded-[4px]",
+  md: "h-9 px-4 text-sm rounded-[5px]",
+  lg: "h-11 px-5 text-sm rounded-[5px]",
+  icon: "h-10 w-10 min-h-[44px] min-w-[44px] md:min-h-[36px] md:min-w-[36px] md:h-9 md:w-9 rounded-[5px] justify-center",
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -31,7 +31,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center gap-2 whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variantClasses[variant],
           sizeClasses[size],
           className

@@ -19,18 +19,20 @@ export function Sidebar() {
     <aside
       aria-label="Primary navigation"
       className={cn(
-        "hidden lg:flex flex-col shrink-0 border-r border-[#233443] bg-[#0C1520] transition-[width] duration-200",
+        "hidden lg:flex flex-col shrink-0 border-r border-[#1B2A38] bg-[#070D14]/90 backdrop-blur-sm transition-[width] duration-200 ease-out",
         collapsed ? "w-16" : "w-56"
       )}
     >
-      <div className="flex h-16 items-center justify-between border-b border-[#233443] px-3.5">
+      <div className="flex h-16 items-center justify-between border-b border-[#1B2A38] px-3.5">
         <Link
           href="/"
           className="flex items-center gap-2.5 overflow-hidden text-[#E7EEF5] hover:text-[#00D4E8]"
         >
-          <Globe2 className="h-6 w-6 shrink-0 text-[#00D4E8]" />
+          <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#00D4E8]/50 text-[#00D4E8] shadow-[0_0_18px_-4px_#00D4E8]">
+            <Globe2 className="h-4 w-4" />
+          </span>
           {!collapsed ? (
-            <span className="truncate text-sm font-semibold tracking-wider uppercase">
+            <span className="display truncate text-[17px] font-semibold">
               {tBrand("name")}
             </span>
           ) : null}
@@ -39,7 +41,7 @@ export function Sidebar() {
           type="button"
           onClick={toggleSidebar}
           aria-label={collapsed ? tTop("expandSidebar") : tTop("collapseSidebar")}
-          className="rounded-[6px] p-1.5 text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5] cursor-pointer"
+          className="rounded-[4px] p-1.5 text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5] cursor-pointer"
         >
           {collapsed ? (
             <ChevronRight className="h-4 w-4" />
@@ -61,14 +63,15 @@ export function Sidebar() {
               href={item.href}
               title={collapsed ? tNav(item.labelKey) : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors duration-150",
+                "group relative flex items-center gap-3 rounded-[4px] px-2.5 py-2 text-[13px] font-medium transition-colors duration-150",
                 active
-                  ? "bg-[#00D4E8]/12 text-[#00D4E8]"
-                  : "text-[#8C9EAF] hover:bg-[#121F2C] hover:text-[#E7EEF5]",
+                  ? "bg-gradient-to-r from-[#00D4E8]/14 to-transparent text-[#00D4E8]"
+                  : "text-[#8C9EAF] hover:bg-[#101B28] hover:text-[#E7EEF5]",
                 collapsed && "justify-center px-0"
               )}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              {active ? <span aria-hidden="true" className="absolute top-1.5 bottom-1.5 -left-2 w-[2px] rounded-full bg-[#00D4E8] shadow-[0_0_10px_#00D4E8]" /> : null}
+              <Icon className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
               {!collapsed ? (
                 <span className="truncate">{tNav(item.labelKey)}</span>
               ) : null}

@@ -15,7 +15,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const toneClasses: Record<NonNullable<BadgeProps["tone"]>, string> = {
-  neutral: "bg-[#121F2C] text-[#8C9EAF] border-[#233443]",
+  neutral: "bg-[#101B28] text-[#8C9EAF] border-[#1B2A38]",
   primary: "bg-[#00D4E8]/15 text-[#00D4E8] border-[#00D4E8]/40",
   success: "bg-[#22C98B]/15 text-[#22C98B] border-[#22C98B]/40",
   earthquake: "bg-[#FF5252]/15 text-[#FF5252] border-[#FF5252]/40",
@@ -30,7 +30,7 @@ export function Badge({ className, tone = "neutral", ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-0.5 font-mono text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-[3px] border px-1.5 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em]",
         toneClasses[tone],
         className
       )}

@@ -25,7 +25,7 @@ export default function ReportsPage() {
     <div className="space-y-5 max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             <FileText className="h-5 w-5 text-[#00D4E8]" />
             {tNav("reports")}
           </h1>
@@ -39,10 +39,10 @@ export default function ReportsPage() {
               key={s}
               type="button"
               onClick={() => setStep(s)}
-              className={`rounded-[6px] border px-2.5 py-1 cursor-pointer ${
+              className={`rounded-[4px] border px-2.5 py-1 cursor-pointer ${
                 step === s
                   ? "border-[#00D4E8] bg-[#00D4E8]/15 text-[#00D4E8]"
-                  : "border-[#233443] bg-[#0C1520] text-[#8C9EAF]"
+                  : "border-[#1B2A38] bg-[#0A121B] text-[#8C9EAF]"
               }`}
             >
               Step {s}
@@ -51,7 +51,7 @@ export default function ReportsPage() {
         </div>
       </div>
 
-      <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         {step === 1 ? (
           <div className="space-y-3">
             <h2 className="text-sm font-semibold">1. Report Title</h2>
@@ -73,7 +73,7 @@ export default function ReportsPage() {
                 id="rep-period"
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
-                className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+                className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
               >
                 <option value="Last 24 hours">Last 24 hours</option>
                 <option value="Last 7 days">Last 7 days</option>
@@ -88,7 +88,7 @@ export default function ReportsPage() {
                 id="rep-region"
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+                className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
               >
                 <option value="Global">Global</option>
                 <option value="Europe">Europe</option>
@@ -109,10 +109,10 @@ export default function ReportsPage() {
                     key={s}
                     type="button"
                     onClick={() => toggleSource(s)}
-                    className={`rounded-[6px] border px-3 py-1.5 text-xs cursor-pointer ${
+                    className={`rounded-[4px] border px-3 py-1.5 text-xs cursor-pointer ${
                       sources.includes(s)
                         ? "border-[#00D4E8] bg-[#00D4E8]/15 text-[#00D4E8]"
-                        : "border-[#233443] bg-[#121F2C] text-[#8C9EAF]"
+                        : "border-[#1B2A38] bg-[#101B28] text-[#8C9EAF]"
                     }`}
                   >
                     {s}
@@ -136,7 +136,7 @@ export default function ReportsPage() {
                 Export PDF (Print)
               </Button>
             </div>
-            <article className="rounded-[8px] border border-[#233443] bg-[#060B12] p-5 space-y-3 text-xs">
+            <article className="rounded-[5px] border border-[#1B2A38] bg-[#05090F] p-5 space-y-3 text-xs">
               <h3 className="text-lg font-semibold text-[#E7EEF5]">{title}</h3>
               <p className="font-mono text-[#8C9EAF]">
                 Period: {period} · Region: {region}
@@ -145,7 +145,7 @@ export default function ReportsPage() {
                 <strong className="text-[#E7EEF5]">Sources:</strong>{" "}
                 <span className="text-[#8C9EAF]">{sources.join(", ")}</span>
               </div>
-              <div className="border-t border-[#233443] pt-3 text-[#8C9EAF]">
+              <div className="border-t border-[#1B2A38] pt-3 text-[#8C9EAF]">
                 <strong className="text-[#E7EEF5]">Methodology:</strong> All
                 records preserve upstream provider IDs and observation timestamps.
                 FIRMS thermal hotspots are not equated to unique fires, and

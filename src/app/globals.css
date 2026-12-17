@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #060b12;
-  --bg-surface: #0c1520;
-  --bg-elevated: #121f2c;
-  --border-subtle: #233443;
+  --bg-base: #05090f;
+  --bg-surface: #0a121b;
+  --bg-elevated: #101b28;
+  --border-subtle: #1b2a38;
+  --border-strong: #2a4054;
   --accent-primary: #00d4e8;
   --text-primary: #e7eef5;
   --text-secondary: #8c9eaf;
@@ -14,6 +15,11 @@
   --hazard-volcano: #a855f7;
   --hazard-storm: #299bff;
   --hazard-weather: #22d3ee;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 640ms;
 }
 
 @theme inline {
@@ -30,7 +36,8 @@
   --color-volcano: var(--hazard-volcano);
   --color-storm: var(--hazard-storm);
   --color-weather: var(--hazard-weather);
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
@@ -41,13 +48,181 @@ body {
   font-family: var(--font-sans);
 }
 
+body {
+  /* instrument-room ambience: one cool light source top-left, a faint counter-glow bottom-right */
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgb(0 212 232 / 0.07), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgb(41 155 255 / 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
 * {
   border-color: var(--border-subtle);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::selection {
+  background: rgb(0 212 232 / 0.28);
+  color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+@layer components {
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.02em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panel: hairline edge, 6px corners, registration ticks on two corners. */
+.panel {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 38%),
+    var(--bg-surface);
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border: 0 solid var(--border-strong);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-top-left-radius: 6px;
+}
+
+.panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-bottom-right-radius: 6px;
+}
+
+.panel:hover::before,
+.panel:hover::after {
+  border-color: var(--accent-primary);
+}
+
+/* Section label: mono, tracked */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Ruler: tick scale under readouts */
+.ruler {
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border-strong) 0 1px,
+    transparent 1px 6px
+  );
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+}
+
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.sweep-on-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.sweep-on-hover::after {
+  content: none;
+}
+
+.sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(0 212 232 / 0.08), transparent);
+  transform: translateX(-120%);
+}
+
+.panel:hover > .sweep {
+  animation: sweep 900ms var(--ease-out) 1;
+}
+
+.ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  animation: ping-ring 2.4s var(--ease-out) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,4 +241,89 @@ html[data-reduced-motion="true"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+/* All headings share the display face; sizes stay with each component. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* MapLibre chrome, restyled to the instrument panel */
+.maplibregl-map {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--bg-base);
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl-attrib {
+  background: rgb(5 9 15 / 0.78) !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-radius: 4px 0 0 0;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text-secondary) !important;
+}
+
+.maplibregl-ctrl-attrib-button {
+  background-color: transparent !important;
+  filter: invert(0.7);
+}
+
+.maplibregl-popup {
+  max-width: 260px !important;
+}
+
+.maplibregl-popup-content {
+  padding: 9px 11px !important;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px !important;
+  background: rgb(10 18 27 / 0.96) !important;
+  color: var(--text-primary);
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.8) !important;
+  pointer-events: none;
+}
+
+.maplibregl-popup-tip {
+  display: none;
+}
+
+/* Native selects: flat, custom chevron, same hairline as inputs */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'><path d='M1 1l4 4 4-4' stroke='%238C9EAF' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  padding-right: 30px !important;
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: var(--border-strong);
+}
+
+select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0d1824 30%, #14243a 50%, #0d1824 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.6s linear infinite;
 }

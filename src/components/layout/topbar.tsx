@@ -38,7 +38,7 @@ export function Topbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#233443] bg-[#0C1520] px-4">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1B2A38] bg-[#05090F]/80 px-4 backdrop-blur-md">
       <div className="flex items-center gap-2.5 lg:hidden">
         <Button
           variant="ghost"
@@ -50,7 +50,7 @@ export function Topbar() {
         </Button>
         <Link href="/" className="flex items-center gap-2 text-[#E7EEF5]">
           <Globe2 className="h-5 w-5 text-[#00D4E8]" />
-          <span className="text-sm font-semibold tracking-wider uppercase">
+          <span className="display text-base font-semibold">
             {tBrand("name")}
           </span>
         </Link>
@@ -61,20 +61,20 @@ export function Topbar() {
           <span className="h-1.5 w-1.5 rounded-full bg-[#22C98B]" />
           {tFresh("sourcesOk")}
         </Badge>
-        <span className="font-mono text-xs text-[#8C9EAF]">{utcTime}</span>
+        <span className="tabular font-mono text-xs tracking-widest text-[#8C9EAF]">{utcTime}</span>
       </div>
 
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
-          className="flex h-9 min-w-0 flex-1 max-w-[180px] sm:max-w-[260px] items-center justify-between gap-2 rounded-[8px] border border-[#233443] bg-[#060B12] px-2.5 sm:px-3 text-xs text-[#8C9EAF] hover:border-[#00D4E8]/60 hover:text-[#E7EEF5] cursor-pointer"
+          className="flex h-9 min-w-0 flex-1 max-w-[180px] sm:max-w-[260px] items-center justify-between gap-2 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-2.5 sm:px-3 text-xs text-[#8C9EAF] hover:border-[#00D4E8]/60 hover:text-[#E7EEF5] cursor-pointer"
         >
           <span className="flex items-center gap-2 truncate">
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{tTop("searchPlaceholder")}</span>
           </span>
-          <kbd className="hidden sm:inline-block rounded border border-[#233443] bg-[#121F2C] px-1.5 py-0.5 font-mono text-[10px] text-[#8C9EAF]">
+          <kbd className="hidden sm:inline-block rounded border border-[#1B2A38] bg-[#101B28] px-1.5 py-0.5 font-mono text-[10px] text-[#8C9EAF]">
             {tTop("shortcut")}
           </kbd>
         </button>
@@ -82,14 +82,14 @@ export function Topbar() {
         <div
           role="group"
           aria-label={tTop("language")}
-          className="inline-flex rounded-[8px] border border-[#233443] bg-[#060B12] p-0.5"
+          className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#05090F] p-0.5"
         >
           <button
             type="button"
             onClick={() => switchLocale("en")}
-            className={`rounded-[6px] px-2 py-1 font-mono text-xs cursor-pointer ${
+            className={`rounded-[4px] px-2 py-1 font-mono text-xs cursor-pointer ${
               locale === "en"
-                ? "bg-[#121F2C] text-[#00D4E8]"
+                ? "bg-[#101B28] text-[#00D4E8]"
                 : "text-[#8C9EAF] hover:text-[#E7EEF5]"
             }`}
           >
@@ -98,9 +98,9 @@ export function Topbar() {
           <button
             type="button"
             onClick={() => switchLocale("pt-PT")}
-            className={`rounded-[6px] px-2 py-1 font-mono text-xs cursor-pointer ${
+            className={`rounded-[4px] px-2 py-1 font-mono text-xs cursor-pointer ${
               locale === "pt-PT"
-                ? "bg-[#121F2C] text-[#00D4E8]"
+                ? "bg-[#101B28] text-[#00D4E8]"
                 : "text-[#8C9EAF] hover:text-[#E7EEF5]"
             }`}
           >

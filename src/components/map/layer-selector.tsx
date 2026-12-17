@@ -36,11 +36,11 @@ export function LayerSelector({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rounded-[10px] border border-[#233443] bg-[#0C1520] p-3.5",
+        "panel p-3.5",
         className
       )}
     >
-      <div className="mb-2.5 text-xs font-semibold text-[#E7EEF5]">
+      <div className="mb-2.5 eyebrow text-[#E7EEF5]">
         {tCtrl("layers")}
       </div>
       <div className="space-y-2">
@@ -49,7 +49,7 @@ export function LayerSelector({ className }: { className?: string }) {
           return (
             <label
               key={item.key}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-[6px] px-1.5 py-1 hover:bg-[#121F2C]"
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-[4px] px-1.5 py-1 hover:bg-[#101B28]"
             >
               <span className="flex items-center gap-2 text-xs text-[#E7EEF5]">
                 <span style={{ color: item.color }}>
@@ -65,7 +65,7 @@ export function LayerSelector({ className }: { className?: string }) {
             </label>
           );
         })}
-        <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[6px] px-1.5 py-1 hover:bg-[#121F2C]">
+        <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[4px] px-1.5 py-1 hover:bg-[#101B28]">
           <span className="flex items-center gap-2 text-xs text-[#E7EEF5]">
             <Satellite className="h-3.5 w-3.5 text-[#8C9EAF]" />
             NASA GIBS

@@ -83,7 +83,7 @@ export function CommandPalette() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="p-0 overflow-hidden">
         <DialogTitle className="sr-only">{t("title")}</DialogTitle>
-        <div className="border-b border-[#233443] p-3">
+        <div className="border-b border-[#1B2A38] p-3">
           <Input
             autoFocus
             value={query}
@@ -109,13 +109,13 @@ export function CommandPalette() {
                     <button
                       type="button"
                       onClick={() => navigate(action.href)}
-                      className="flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-left text-sm text-[#E7EEF5] hover:bg-[#121F2C] hover:text-[#00D4E8] cursor-pointer"
+                      className="flex w-full items-center justify-between rounded-[5px] px-3 py-2 text-left text-sm text-[#E7EEF5] hover:bg-[#101B28] hover:text-[#00D4E8] cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5">
                         <Icon className="h-4 w-4 text-[#8C9EAF]" />
                         {action.label}
                       </span>
-                      <kbd className="rounded border border-[#233443] bg-[#060B12] px-1.5 py-0.5 font-mono text-[10px] text-[#8C9EAF]">
+                      <kbd className="rounded border border-[#1B2A38] bg-[#05090F] px-1.5 py-0.5 font-mono text-[10px] text-[#8C9EAF]">
                         {action.key}
                       </kbd>
                     </button>

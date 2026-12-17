@@ -41,7 +41,7 @@ export default function SettingsPage() {
     <div className="space-y-5 max-w-2xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             <Settings className="h-5 w-5 text-[#00D4E8]" />
             {tNav("settings")}
           </h1>
@@ -57,7 +57,7 @@ export default function SettingsPage() {
         ) : null}
       </div>
 
-      <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-5 space-y-4 text-xs">
+      <div className="panel p-5 space-y-4 text-xs">
         <div className="flex items-center justify-between">
           <div>
             <div className="font-semibold text-[#E7EEF5]">Language</div>
@@ -81,7 +81,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#233443] pt-4">
+        <div className="flex items-center justify-between border-t border-[#1B2A38] pt-4">
           <div>
             <div className="font-semibold text-[#E7EEF5]">Timezone Display</div>
             <div className="text-[#8C9EAF]">Timestamps across tables and replay</div>
@@ -92,14 +92,14 @@ export default function SettingsPage() {
             onChange={(e) =>
               updateField("timezone", e.target.value as "UTC" | "local")
             }
-            className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-[#E7EEF5]"
+            className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-[#E7EEF5]"
           >
             <option value="UTC">UTC</option>
             <option value="local">Local Browser Time</option>
           </select>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#233443] pt-4">
+        <div className="flex items-center justify-between border-t border-[#1B2A38] pt-4">
           <div>
             <div className="font-semibold text-[#E7EEF5]">Measurement Units</div>
             <div className="text-[#8C9EAF]">Weather temperature &amp; wind speed</div>
@@ -110,14 +110,14 @@ export default function SettingsPage() {
             onChange={(e) =>
               updateField("units", e.target.value as "metric" | "imperial")
             }
-            className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-[#E7EEF5]"
+            className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-[#E7EEF5]"
           >
             <option value="metric">Metric (°C, km/h)</option>
             <option value="imperial">Imperial (°F, mph)</option>
           </select>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#233443] pt-4">
+        <div className="flex items-center justify-between border-t border-[#1B2A38] pt-4">
           <div>
             <div className="font-semibold text-[#E7EEF5]">Auto-Refresh</div>
             <div className="text-[#8C9EAF]">Polling interval on live globe</div>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
                 Number(e.target.value) as 0 | 30 | 60
               )
             }
-            className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-[#E7EEF5]"
+            className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-[#E7EEF5]"
           >
             <option value="60">60 seconds</option>
             <option value="30">30 seconds</option>
@@ -139,7 +139,7 @@ export default function SettingsPage() {
           </select>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#233443] pt-4">
+        <div className="flex items-center justify-between border-t border-[#1B2A38] pt-4">
           <div>
             <div className="font-semibold text-[#E7EEF5]">Reduced Motion</div>
             <div className="text-[#8C9EAF]">Disable automatic globe rotation</div>

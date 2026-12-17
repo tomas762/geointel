@@ -128,7 +128,7 @@ export function ReplayView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {tNav("replay")}
           </h1>
           <Badge tone={isAtEnd ? "success" : "primary"}>
@@ -143,7 +143,7 @@ export function ReplayView({
       <div className="flex flex-col gap-4 lg:flex-row">
         <div className="w-full lg:w-60 shrink-0 space-y-3">
           <LayerSelector />
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-3.5 space-y-2 text-xs">
+          <div className="panel p-3.5 space-y-2 text-xs">
             <div className="font-semibold text-[#E7EEF5]">
               Cumulative up to t
             </div>
@@ -173,13 +173,13 @@ export function ReplayView({
         </div>
 
         <div className="flex-1 space-y-3">
-          <div className="overflow-hidden rounded-[10px] border border-[#233443] bg-[#060B12]">
+          <div className="overflow-hidden rounded-[6px] border border-[#1B2A38] bg-[#05090F]">
             <svg viewBox="0 0 720 320" className="h-[400px] w-full">
               {[120, 240, 360, 480, 600].map((x) => (
-                <line key={x} x1={x} y1={0} x2={x} y2={320} stroke="#121F2C" />
+                <line key={x} x1={x} y1={0} x2={x} y2={320} stroke="#101B28" />
               ))}
               {[80, 160, 240].map((y) => (
-                <line key={y} x1={0} y1={y} x2={720} y2={y} stroke="#121F2C" />
+                <line key={y} x1={0} y1={y} x2={720} y2={y} stroke="#101B28" />
               ))}
               {visibleEvents.map((ev) => {
                 const { x, y } = projectLonLat(ev.lon, ev.lat);
@@ -200,7 +200,7 @@ export function ReplayView({
           </div>
 
           {/* Scrub & Transport Controls */}
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-3">
+          <div className="panel p-4 space-y-3">
             <input
               type="range"
               aria-label="Replay timeline scrub"
@@ -239,15 +239,15 @@ export function ReplayView({
                 </span>
               </div>
 
-              <div className="inline-flex rounded-[8px] border border-[#233443] bg-[#060B12] p-0.5 font-mono text-xs">
+              <div className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#05090F] p-0.5 font-mono text-xs">
                 {([1, 2, 5, 10] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => handleSpeed(s)}
-                    className={`rounded-[6px] px-2.5 py-1 cursor-pointer ${
+                    className={`rounded-[4px] px-2.5 py-1 cursor-pointer ${
                       speed === s
-                        ? "bg-[#121F2C] text-[#00D4E8]"
+                        ? "bg-[#101B28] text-[#00D4E8]"
                         : "text-[#8C9EAF]"
                     }`}
                   >

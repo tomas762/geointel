@@ -219,7 +219,7 @@ export function EventsExplorerView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {tNav("events")}
           </h1>
           <p className="font-mono text-xs text-[#8C9EAF]">
@@ -233,7 +233,7 @@ export function EventsExplorerView({
           </Button>
           <Link
             href={`/exports?${apiQuery}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#233443] bg-[#121F2C] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
           >
             <Download className="h-3.5 w-3.5 text-[#00D4E8]" />
             Export
@@ -242,7 +242,7 @@ export function EventsExplorerView({
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 panel p-4 sm:grid-cols-2 lg:grid-cols-5">
         <Input
           value={filters.q}
           onChange={(e) => updateParam("q", e.target.value)}
@@ -254,7 +254,7 @@ export function EventsExplorerView({
           aria-label="Event type"
           value={filters.type}
           onChange={(e) => updateParam("type", e.target.value)}
-          className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+          className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
         >
           <option value="all">All types</option>
           <option value="earthquake">Earthquake</option>
@@ -267,7 +267,7 @@ export function EventsExplorerView({
           aria-label="Data source"
           value={filters.source}
           onChange={(e) => updateParam("source", e.target.value)}
-          className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+          className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
         >
           <option value="all">All sources</option>
           <option value="usgs">USGS</option>
@@ -279,7 +279,7 @@ export function EventsExplorerView({
           aria-label="Minimum magnitude"
           value={String(filters.minMag)}
           onChange={(e) => updateParam("minMag", e.target.value)}
-          className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+          className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
         >
           <option value="0">Any magnitude (USGS)</option>
           <option value="2.5">M ≥ 2.5</option>
@@ -291,7 +291,7 @@ export function EventsExplorerView({
           aria-label="Sort order"
           value={filters.sort}
           onChange={(e) => updateParam("sort", e.target.value)}
-          className="h-9 rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+          className="h-9 rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
         >
           <option value="occurred_desc">Newest first</option>
           <option value="occurred_asc">Oldest first</option>
@@ -307,13 +307,13 @@ export function EventsExplorerView({
           ) : rows.length === 0 ? (
             <EmptyState onClear={clearFilters} />
           ) : (
-            <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] overflow-hidden">
+            <div className="panel overflow-hidden">
               <div
                 ref={parentRef}
                 className="max-h-[460px] overflow-auto"
               >
                 <table className="w-full border-collapse text-left text-sm">
-                  <thead className="sticky top-0 z-10 border-b border-[#233443] bg-[#121F2C]">
+                  <thead className="sticky top-0 z-10 border-b border-[#1B2A38] bg-[#101B28]">
                     {table.getHeaderGroups().map((hg) => (
                       <tr key={hg.id}>
                         {hg.headers.map((h) => (
@@ -345,10 +345,10 @@ export function EventsExplorerView({
                               setSelected(row.original);
                             }
                           }}
-                          className={`border-b border-[#233443]/60 cursor-pointer transition-colors ${
+                          className={`border-b border-[#1B2A38]/60 cursor-pointer transition-colors ${
                             isSelected
                               ? "bg-[#00D4E8]/12"
-                              : "hover:bg-[#121F2C]"
+                              : "hover:bg-[#101B28]"
                           }`}
                         >
                           {row.getVisibleCells().map((cell) => (
@@ -365,7 +365,7 @@ export function EventsExplorerView({
                   </tbody>
                 </table>
               </div>
-              <div className="flex items-center justify-between border-t border-[#233443] bg-[#121F2C]/40 px-4 py-2 text-xs text-[#8C9EAF]">
+              <div className="flex items-center justify-between border-t border-[#1B2A38] bg-[#101B28]/40 px-4 py-2 text-xs text-[#8C9EAF]">
                 <span>
                   Page {filters.page} of {totalPages}
                 </span>
@@ -394,13 +394,13 @@ export function EventsExplorerView({
 
         {/* Mini-map + Detail */}
         <div className="w-full xl:w-[360px] shrink-0 space-y-4">
-          <div className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-3">
-            <div className="mb-2 text-xs font-semibold text-[#E7EEF5]">
+          <div className="panel p-3">
+            <div className="mb-2 eyebrow text-[#E7EEF5]">
               Event Locations
             </div>
             <svg
               viewBox="0 0 360 180"
-              className="h-44 w-full rounded-[6px] border border-[#233443] bg-[#060B12]"
+              className="h-44 w-full rounded-[4px] border border-[#1B2A38] bg-[#05090F]"
             >
               {rowsData.map((ev) => {
                 const { x, y } = projectLonLat(ev.lon, ev.lat);

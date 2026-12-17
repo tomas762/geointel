@@ -24,7 +24,7 @@ export function Legend({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rounded-[10px] border border-[#233443] bg-[#0C1520] p-3.5 text-xs",
+        "panel p-3.5 text-xs",
         className
       )}
     >

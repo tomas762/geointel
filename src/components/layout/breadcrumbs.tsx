@@ -19,7 +19,7 @@ export function Breadcrumbs() {
         const isLast = idx === segments.length - 1;
         return (
           <span key={href} className="flex items-center gap-1.5">
-            <ChevronRight className="h-3 w-3 text-[#233443]" />
+            <ChevronRight className="h-3 w-3 text-[#1B2A38]" />
             {isLast ? (
               <span className="font-medium text-[#E7EEF5] capitalize">{seg}</span>
             ) : (

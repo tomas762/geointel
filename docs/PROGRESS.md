@@ -38,3 +38,6 @@
 - Added `README.md` and `docs/CASE_STUDY.md` documenting architecture, scientific integrity rules, 26 routes, and verified test/Web Vitals metrics.
 - Added `vercel.json` (daily cron `/api/internal/ingest`) and `.github/workflows/ingest.yml` (scheduled best-effort ingestion workflow).
 - Ready for production deployment once Vercel, Neon/Supabase PostGIS, Upstash Redis, and optional `FIRMS_MAP_KEY` credentials are connected.
+- **Production Deployed:** `https://geointel-eta.vercel.app` (GitHub: `https://github.com/tomas762/geointel`).
+- **Cloud Stack:** Neon PostgreSQL + PostGIS (10 tables + GiST indexes migrated), Upstash Redis (`REDIS_URL`), Vercel Production (`DATABASE_URL`, `REDIS_URL`, `INGEST_SECRET`).
+- **Verified Production Checks:** `GET /api/health` -> `200` (`database: "ok"`, `redis: "ok"`), `POST /api/internal/ingest` -> `200` (`usgs: 222`, `eonet: 74`, `noaa: ok`, `firms: unconfigured`), `GET /en` -> `200`.

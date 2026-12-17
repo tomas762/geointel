@@ -26,7 +26,7 @@ export default function MethodologyPage() {
   return (
     <div className="space-y-5 max-w-4xl">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+        <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           <BookOpen className="h-5 w-5 text-[#00D4E8]" />
           {tNav("methodology")}
         </h1>
@@ -39,9 +39,9 @@ export default function MethodologyPage() {
         {rules.map((r) => (
           <section
             key={r.title}
-            className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-2"
+            className="panel p-4 space-y-2"
           >
-            <h2 className="text-sm font-semibold text-[#E7EEF5]">{r.title}</h2>
+            <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">{r.title}</h2>
             <p className="text-xs leading-relaxed text-[#8C9EAF]">{r.body}</p>
           </section>
         ))}

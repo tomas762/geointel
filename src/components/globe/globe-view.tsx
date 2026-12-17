@@ -153,17 +153,17 @@ export function GlobeView({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold text-[#E7EEF5]">
+        <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           {tNav("globe")}
         </h1>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-[8px] border border-[#233443] bg-[#0C1520] p-0.5 text-xs">
+          <div className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setTileStyle("dark")}
-              className={`rounded-[6px] px-2.5 py-1 cursor-pointer ${
+              className={`rounded-[4px] px-2.5 py-1 cursor-pointer ${
                 tileStyle === "dark"
-                  ? "bg-[#121F2C] text-[#00D4E8]"
+                  ? "bg-[#101B28] text-[#00D4E8]"
                   : "text-[#8C9EAF] hover:text-[#E7EEF5]"
               }`}
             >
@@ -172,9 +172,9 @@ export function GlobeView({
             <button
               type="button"
               onClick={() => setTileStyle("satellite")}
-              className={`rounded-[6px] px-2.5 py-1 cursor-pointer ${
+              className={`rounded-[4px] px-2.5 py-1 cursor-pointer ${
                 tileStyle === "satellite"
-                  ? "bg-[#121F2C] text-[#00D4E8]"
+                  ? "bg-[#101B28] text-[#00D4E8]"
                   : "text-[#8C9EAF] hover:text-[#E7EEF5]"
               }`}
             >
@@ -206,7 +206,7 @@ export function GlobeView({
         {/* Globe Viewport */}
         <div
           ref={containerRef}
-          className="relative flex-1 overflow-hidden rounded-[10px] border border-[#233443] bg-[#060B12] min-h-[540px]"
+          className="relative flex-1 overflow-hidden rounded-[6px] border border-[#1B2A38] bg-[#05090F] min-h-[540px]"
         >
           {webglOk === false ? (
             <div className="flex h-[540px] items-center justify-center p-6">
@@ -260,7 +260,7 @@ export function GlobeView({
             />
           </div>
 
-          <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#233443] bg-[#0C1520]/90 px-3 py-2 text-xs">
+          <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-[#1B2A38] bg-[#0A121B]/90 px-3 py-2 text-xs">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-[#E7EEF5]">
                 {visiblePoints.length} live markers (all active)
@@ -272,7 +272,7 @@ export function GlobeView({
                 type="button"
                 onClick={() => void refetch()}
                 disabled={isFetching}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-[#233443] bg-[#121F2C] px-2 py-0.5 text-[11px] text-[#00D4E8] hover:border-[#00D4E8]/60 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-2 py-0.5 text-[11px] text-[#00D4E8] hover:border-[#00D4E8]/60 cursor-pointer disabled:opacity-50"
               >
                 <RotateCw className={`h-3 w-3 ${isFetching ? "animate-spin" : ""}`} />
                 Refresh

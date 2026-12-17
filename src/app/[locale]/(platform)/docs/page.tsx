@@ -19,7 +19,7 @@ export default function DocsPage() {
   return (
     <div className="space-y-5 max-w-4xl">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-[#E7EEF5]">
+        <h1 className="flex items-center gap-2 display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           <Code2 className="h-5 w-5 text-[#00D4E8]" />
           {tNav("docs")}
         </h1>
@@ -28,11 +28,11 @@ export default function DocsPage() {
         </p>
       </div>
 
-      <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-2">
+      <section className="panel p-4 space-y-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8C9EAF]">
           Response Envelope
         </h2>
-        <pre className="overflow-x-auto rounded-[8px] border border-[#233443] bg-[#060B12] p-3 font-mono text-xs text-[#00D4E8]">
+        <pre className="overflow-x-auto rounded-[5px] border border-[#1B2A38] bg-[#05090F] p-3 font-mono text-xs text-[#00D4E8]">
 {`{
   "data": { ... },
   "meta": { "source": "usgs", "fetchedAt": "ISO-8601", "freshness": "recent|cached|stale|unavailable" },
@@ -41,8 +41,8 @@ export default function DocsPage() {
         </pre>
       </section>
 
-      <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4">
-        <ul className="divide-y divide-[#233443]/70 text-xs">
+      <section className="panel p-4">
+        <ul className="divide-y divide-[#1B2A38]/70 text-xs">
           {ENDPOINTS.map((ep) => (
             <li key={ep.path} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div className="flex items-center gap-2.5 font-mono">

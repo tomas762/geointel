@@ -129,7 +129,7 @@ export function WeatherView() {
       xAxis: {
         type: "category",
         data: hourly.map((h) => h.time.slice(11, 16)),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: [
@@ -137,7 +137,7 @@ export function WeatherView() {
           type: "value",
           name: `°${tempUnit}`,
           nameTextStyle: { color: "#8C9EAF", fontSize: 10 },
-          splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+          splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
           axisLabel: { color: "#8C9EAF", fontSize: 10 },
         },
         {
@@ -178,7 +178,7 @@ export function WeatherView() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-[#E7EEF5]">
+            <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
               {tNav("weather")} — {cityName}
             </h1>
             {data?.meta?.freshness ? (
@@ -197,7 +197,7 @@ export function WeatherView() {
           <div
             role="group"
             aria-label="Measurement units"
-            className="inline-flex rounded-[8px] border border-[#233443] bg-[#0C1520] p-0.5 text-xs"
+            className="inline-flex rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-0.5 text-xs"
           >
             <button
               type="button"
@@ -205,9 +205,9 @@ export function WeatherView() {
                 setTempUnit("C");
                 setWindUnit("kmh");
               }}
-              className={`rounded-[6px] px-2.5 py-1 font-mono cursor-pointer ${
+              className={`rounded-[4px] px-2.5 py-1 font-mono cursor-pointer ${
                 tempUnit === "C"
-                  ? "bg-[#121F2C] text-[#00D4E8]"
+                  ? "bg-[#101B28] text-[#00D4E8]"
                   : "text-[#8C9EAF]"
               }`}
             >
@@ -219,9 +219,9 @@ export function WeatherView() {
                 setTempUnit("F");
                 setWindUnit("mph");
               }}
-              className={`rounded-[6px] px-2.5 py-1 font-mono cursor-pointer ${
+              className={`rounded-[4px] px-2.5 py-1 font-mono cursor-pointer ${
                 tempUnit === "F"
-                  ? "bg-[#121F2C] text-[#00D4E8]"
+                  ? "bg-[#101B28] text-[#00D4E8]"
                   : "text-[#8C9EAF]"
               }`}
             >
@@ -242,13 +242,13 @@ export function WeatherView() {
             </Button>
 
             {candidates.length > 0 ? (
-              <ul className="absolute right-0 top-10 z-20 w-64 rounded-[8px] border border-[#233443] bg-[#0C1520] p-1 shadow-xl">
+              <ul className="absolute right-0 top-10 z-20 w-64 rounded-[5px] border border-[#1B2A38] bg-[#0A121B] p-1 shadow-xl">
                 {candidates.map((c) => (
                   <li key={c.id}>
                     <button
                       type="button"
                       onClick={() => selectLocation(c)}
-                      className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-1.5 text-left text-xs text-[#E7EEF5] hover:bg-[#121F2C] cursor-pointer"
+                      className="flex w-full items-center justify-between rounded-[4px] px-2.5 py-1.5 text-left text-xs text-[#E7EEF5] hover:bg-[#101B28] cursor-pointer"
                     >
                       <span>{c.name}</span>
                       <span className="text-[#8C9EAF]">{c.country ?? ""}</span>
@@ -318,10 +318,10 @@ export function WeatherView() {
 
             <div className="xl:col-span-4">
               <ChartContainer title="Location Coordinates">
-                <div className="relative rounded-[8px] border border-[#233443] bg-[#060B12] p-2">
+                <div className="relative rounded-[5px] border border-[#1B2A38] bg-[#05090F] p-2">
                   <svg viewBox="0 0 360 180" className="h-48 w-full">
-                    <line x1="0" y1="90" x2="360" y2="90" stroke="#121F2C" />
-                    <line x1="180" y1="0" x2="180" y2="180" stroke="#121F2C" />
+                    <line x1="0" y1="90" x2="360" y2="90" stroke="#101B28" />
+                    <line x1="180" y1="0" x2="180" y2="180" stroke="#101B28" />
                     <circle cx={pinX} cy={pinY} r="10" fill="#22D3EE" fillOpacity="0.2" />
                     <circle cx={pinX} cy={pinY} r="4" fill="#22D3EE" />
                   </svg>
@@ -340,7 +340,7 @@ export function WeatherView() {
           </div>
 
           <section className="space-y-2.5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#E7EEF5]">
+            <h2 className="flex items-center gap-2 display text-[15px] font-semibold text-[#E7EEF5]">
               <Cloud className="h-4 w-4 text-[#22D3EE]" />
               7-Day Forecast
             </h2>
@@ -348,7 +348,7 @@ export function WeatherView() {
               {snap.daily.map((d) => (
                 <div
                   key={d.date}
-                  className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-3 text-xs"
+                  className="panel p-3 text-xs"
                 >
                   <div className="font-mono text-[#8C9EAF]">{d.date}</div>
                   <div className="mt-1.5 text-[#E7EEF5]">

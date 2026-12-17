@@ -64,12 +64,12 @@ export function EarthquakesView({
       xAxis: {
         type: "category",
         data: analytics.magSeries.map((p) => p.time),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       series: [
@@ -93,12 +93,12 @@ export function EarthquakesView({
       xAxis: {
         type: "category",
         data: analytics.depthBins.map((b) => b.label),
-        axisLine: { lineStyle: { color: "#233443" } },
+        axisLine: { lineStyle: { color: "#1B2A38" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       yAxis: {
         type: "value",
-        splitLine: { lineStyle: { color: "#233443", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#1B2A38", type: "dashed" } },
         axisLabel: { color: "#8C9EAF", fontSize: 10 },
       },
       series: [
@@ -151,7 +151,7 @@ export function EarthquakesView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-[#E7EEF5]">
+          <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
             {tNav("earthquakes")}
           </h1>
           <p className="text-xs text-[#8C9EAF]">
@@ -161,13 +161,13 @@ export function EarthquakesView({
         <div className="flex items-center gap-2">
           <Link
             href="/map?types=earthquake"
-            className="inline-flex h-8 items-center rounded-[6px] border border-[#233443] bg-[#121F2C] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
+            className="inline-flex h-8 items-center rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
           >
             2D Map
           </Link>
           <Link
             href="/globe"
-            className="inline-flex h-8 items-center rounded-[6px] border border-[#233443] bg-[#121F2C] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
+            className="inline-flex h-8 items-center rounded-[4px] border border-[#1B2A38] bg-[#101B28] px-3 text-xs text-[#E7EEF5] hover:border-[#00D4E8]/60"
           >
             3D Globe
           </Link>
@@ -204,8 +204,8 @@ export function EarthquakesView({
 
       {/* Filters + Map */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <aside className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-3 xl:col-span-3">
-          <div className="text-xs font-semibold text-[#E7EEF5]">Filters</div>
+        <aside className="panel p-4 space-y-3 xl:col-span-3">
+          <div className="eyebrow text-[#E7EEF5]">Filters</div>
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -220,7 +220,7 @@ export function EarthquakesView({
               id="eq-min-mag"
               value={String(minMag)}
               onChange={(e) => setMinMag(Number(e.target.value))}
-              className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+              className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
             >
               <option value="0">All magnitudes</option>
               <option value="2.5">M ≥ 2.5</option>
@@ -240,7 +240,7 @@ export function EarthquakesView({
                   e.target.value as "all" | "shallow" | "intermediate" | "deep"
                 )
               }
-              className="h-9 w-full rounded-[8px] border border-[#233443] bg-[#060B12] px-3 text-xs text-[#E7EEF5]"
+              className="h-9 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F] px-3 text-xs text-[#E7EEF5]"
             >
               <option value="all">All depths</option>
               <option value="shallow">Shallow (&lt; 70 km)</option>
@@ -254,7 +254,7 @@ export function EarthquakesView({
           <ChartContainer title="Seismic Distribution">
             <svg
               viewBox="0 0 720 300"
-              className="h-60 w-full rounded-[8px] border border-[#233443] bg-[#060B12]"
+              className="h-60 w-full rounded-[5px] border border-[#1B2A38] bg-[#05090F]"
             >
               {filtered.map((eq) => {
                 const { x, y } = projectLonLat(eq.lon, eq.lat);
@@ -278,8 +278,8 @@ export function EarthquakesView({
           </ChartContainer>
         </div>
 
-        <aside className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-4 space-y-3 xl:col-span-3">
-          <div className="text-xs font-semibold text-[#E7EEF5]">
+        <aside className="panel p-4 space-y-3 xl:col-span-3">
+          <div className="eyebrow text-[#E7EEF5]">
             Earthquake Detail
           </div>
           {selected ? (
@@ -322,7 +322,7 @@ export function EarthquakesView({
                   href={selected.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#00D4E8] text-xs font-medium text-[#060B12]"
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[4px] bg-[#00D4E8] text-xs font-medium text-[#05090F]"
                 >
                   USGS Event
                   <ExternalLink className="h-3.5 w-3.5" />

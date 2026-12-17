@@ -48,7 +48,7 @@ export default function DevComponentsPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-2xl font-semibold text-[#E7EEF5]">
+        <h1 className="display text-[30px] leading-tight font-semibold text-[#E7EEF5]">
           GeoIntel Design System & States
         </h1>
         <p className="mt-1 text-sm text-[#8C9EAF]">
@@ -63,8 +63,8 @@ export default function DevComponentsPage() {
         <KpiCard label="Storms" value="—" icon={<CloudLightning className="h-4 w-4" />} accentColor="#299BFF" />
       </section>
 
-      <section className="rounded-[10px] border border-[#233443] bg-[#0C1520] p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-[#E7EEF5]">Primitives</h2>
+      <section className="panel p-5 space-y-4">
+        <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">Primitives</h2>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -117,7 +117,7 @@ export default function DevComponentsPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-sm font-semibold text-[#E7EEF5]">Application States</h2>
+        <h2 className="display text-[15px] font-semibold text-[#E7EEF5]">Application States</h2>
         <StaleBanner ageLabel="47m ago" />
         <OfflineBanner />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
