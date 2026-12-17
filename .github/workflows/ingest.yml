@@ -1,0 +1,17 @@
+name: Scheduled Ingestion
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.GEOINTEL_URL != '' && secrets.INGEST_SECRET != '' }}
+    steps:
+      - name: Trigger ingestion endpoint
+        run: |
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer ${{ secrets.INGEST_SECRET }}" \
+            "${{ secrets.GEOINTEL_URL }}/api/internal/ingest"
